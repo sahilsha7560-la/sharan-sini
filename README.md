@@ -16,7 +16,7 @@ Preview locally with `python3 -m http.server` and open http://localhost:8000.
 | What | Where |
 | --- | --- |
 | Wording, dates, names, phone | `index.html` |
-| Map links (4) | `index.html`, search for `MAP LINKS` and replace the `href` values with verified pin links |
+| Map links (4) | `index.html`, search for `MAP LINKS` (pins come from the QR codes on the printed card) |
 | Countdown target | `script.js` → `2027-02-15T11:30:00+05:30` |
 | Couple photo | `couple.jpg` (hero, and the gallery when shown) |
 | More gallery photos | Gallery is commented out in `index.html`: uncomment it, then copy a `.gallery-item` block; remove the `gallery-grid--featured` class for the 3-column grid |
