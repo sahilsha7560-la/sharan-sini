@@ -1672,13 +1672,6 @@ body.scroll-locked {
   line-height: 2;
   margin-bottom: 8px;
 }
-.sharing-little {
-  font-family: var(--font-script);
-  font-size: 2rem;
-  color: var(--blue-royal);
-  margin-top: 8px;
-}
-.sharing-little span { color: var(--gold); font-size: 1.1rem; margin: 0 6px; }
 
 .footer-contact .footer-date { margin-bottom: 14px; font-size: 0.7rem; }
 .footer-contact .footer-link svg { width: 14px; height: 14px; vertical-align: -2px; margin-right: 6px; }
@@ -1726,7 +1719,6 @@ body.scroll-locked {
 .hero .arch-frame.is-open .garland { opacity: 0; }
 
 .departure-card .detail-label { font-size: 0.7rem; color: var(--gold); }
-.sharing-little { margin-top: 20px; }
 
 /* very narrow phones: keep the floating music button clear of the date */
 @media (max-width: 360px) {
