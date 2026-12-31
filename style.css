@@ -1678,18 +1678,18 @@ body.scroll-locked {
 /* keeps the fixed music button and florals clear of the last lines */
 .footer { padding-bottom: 96px; }
 
-/* ─── HERO PHOTOGRAPH: shown whole, so faces, florals and gold border are never cropped ─── */
+/* ─── HERO PHOTOGRAPH: shown whole, so faces are never cropped ─── */
 .hero { --photo-w: min(100vw, 520px, 62vh); flex-direction: column; justify-content: flex-start; padding: 0 0 48px; }
 .hero-photo {
   position: absolute; top: 0; left: 50%; transform: translateX(-50%);
-  width: var(--photo-w); aspect-ratio: 2 / 3;
+  width: var(--photo-w); aspect-ratio: 3 / 4;
 }
 .hero-photo img { display: block; width: 100%; height: 100%; object-fit: contain; }
-/* fades the lower half into navy behind the text; faces sit above 32% */
+/* fades the lower half into navy behind the text; faces sit above 33% */
 .hero-photo::after {
   content: ''; position: absolute; inset: -1px;
   background: linear-gradient(to bottom,
-    rgba(13,34,64,0) 40%, rgba(13,34,64,0.62) 54%, rgba(13,34,64,0.86) 74%, var(--blue-deep) 100%);
+    rgba(13,34,64,0) 42%, rgba(13,34,64,0.62) 58%, rgba(13,34,64,0.86) 78%, var(--blue-deep) 100%);
 }
 .hero.is-open .hero-overlay { opacity: 1; background: transparent; }
 /* text starts below the shoulders */
@@ -1708,7 +1708,7 @@ body.scroll-locked {
 
 /* wide screens: photograph and wording side by side */
 @media (min-width: 900px) and (orientation: landscape) {
-  .hero { --photo-w: min(42vw, 61vh); flex-direction: row; align-items: center; justify-content: center; gap: 6vw; padding: 32px; background-image: linear-gradient(160deg, var(--blue-deep) 0%, var(--blue-royal) 50%, var(--blue-deep) 100%); }
+  .hero { --photo-w: min(42vw, 67vh); flex-direction: row; align-items: center; justify-content: center; gap: 6vw; padding: 32px; background-image: linear-gradient(160deg, var(--blue-deep) 0%, var(--blue-royal) 50%, var(--blue-deep) 100%); }
   .hero .arch-frame { top: auto; }
   .hero-photo { position: relative; left: auto; transform: none; flex: none; z-index: 0; box-shadow: 0 24px 70px rgba(0,0,0,0.4); }
   .hero-photo::after { display: none; }

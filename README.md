@@ -25,4 +25,4 @@ Preview locally with `python3 -m http.server` and open http://localhost:8000.
 
 Fonts (Google Fonts) and icons (Lucide, unpkg) load from the web.
 
-To swap the photo, keep a 2:3 portrait with faces in the top third; the hero layout relies on that.
+To swap the photo, keep a 3:4 portrait with faces in the top third; the hero layout relies on that.
