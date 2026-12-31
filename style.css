@@ -1726,16 +1726,47 @@ body.scroll-locked {
   .music-toggle { width: 42px; height: 42px; right: 12px; bottom: 16px; }
 }
 
-/* ─── HERO TEXT GLOW: a soft light behind the wording ─── */
-.hero .hero-content::before {
-  content: ''; position: absolute; z-index: -1; pointer-events: none;
-  inset: 8% -4% 4%;
-  background: radial-gradient(closest-side,
-    rgba(255, 240, 205, 0.30) 0%, rgba(214, 226, 226, 0.19) 38%, rgba(150, 200, 215, 0.07) 72%, transparent 100%);
-}
-/* thin dark edge keeps the letters crisp, the wide cream halo gives the light */
+/* ─── HERO TEXT: brighter wording with a thin dark edge ─── */
 .hero .hero-names, .hero .hero-subtitle, .hero .shloka, .hero .date-num, .hero .hero-day {
-  text-shadow: 0 1px 3px rgba(6,24,34,0.75), 0 0 22px rgba(255,240,205,0.45);
+  text-shadow: 0 1px 3px rgba(6,24,34,0.75), 0 2px 14px rgba(0,0,0,0.5);
 }
 .hero .shloka, .hero .date-num, .hero .ampersand { color: #F0CF63 !important; }
 .hero .hero-subtitle, .hero .hero-day { color: var(--white); }
+
+/* ─── COUNTDOWN, INVITATION, COUPLE, SHARING: dark navy background ─── */
+.countdown-section, .invitation-section, .couple-section, .sharing-section {
+  background: linear-gradient(180deg, var(--blue-deep) 0%, #0e4359 50%, var(--blue-deep) 100%);
+  padding: 80px 20px;
+}
+.countdown-section, .couple-section, .sharing-section { position: relative; padding-top: 20px; }
+.countdown-section::before, .couple-section::before, .sharing-section::before { content: ''; position: absolute; inset: 0; pointer-events: none; }
+.countdown-section > *, .couple-section > *, .sharing-section > * { position: relative; }
+.countdown-section::before, .invitation-section::before, .couple-section::before, .sharing-section::before {
+  background-image: url("data:image/svg+xml,%3Csvg width='80' height='80' viewBox='0 0 80 80' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M40 0 L80 40 L40 80 L0 40 Z' fill='none' stroke='%23D4AF37' stroke-width='0.6' stroke-opacity='0.16'/%3E%3C/svg%3E");
+}
+.countdown-section .section-tag, .couple-section .section-tag { color: rgba(255, 255, 255, 0.75); }
+.sharing-section .sharing-names,
+.countdown-section .section-title, .couple-section .section-title, .sharing-section .section-title { color: var(--cream); }
+.countdown-section .countdown-note { color: rgba(255, 255, 255, 0.85); }
+.countdown-section .count-box {
+  background: var(--white);
+  border-color: rgba(212, 175, 55, 0.7);
+  box-shadow: 0 14px 22px -8px rgba(0, 0, 0, 0.5);
+}
+.invitation-section .inv-card, .couple-section .person-card {
+  border-color: rgba(212, 175, 55, 0.7);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45), 0 0 50px rgba(255, 240, 205, 0.12);
+}
+/* tighter shadow, so one card never shades the other */
+.couple-section .person-card { box-shadow: 0 18px 28px -10px rgba(0, 0, 0, 0.5); }
+
+/* navy behind everything, so sections fade in without a white flash */
+html, body { background: var(--blue-deep); }
+
+/* music notes float inside a screen-sized layer, so they can never widen the page */
+.music-notes { position: fixed; inset: 0; overflow: hidden; pointer-events: none; z-index: 999; }
+
+/* ─── PAGE WIDTH GUARD: nothing off-screen may widen the page on iPhone ─── */
+html { overflow-x: hidden; }
+body { overflow-x: clip; }
+.hero { overflow: clip; }

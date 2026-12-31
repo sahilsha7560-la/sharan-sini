@@ -290,6 +290,11 @@ if (window.lucide) {
   window.addEventListener('scroll', handleFirstInteraction);
 
   // Floating music notes effect
+  const noteLayer = document.createElement('div');
+  noteLayer.className = 'music-notes';
+  noteLayer.setAttribute('aria-hidden', 'true');
+  document.body.appendChild(noteLayer);
+
   let noteInterval;
   function startFloatingNotes() {
     if (noteInterval) clearInterval(noteInterval);
@@ -303,9 +308,9 @@ if (window.lucide) {
       note.textContent = Math.random() > 0.5 ? '🎵' : '🎶';
       const btnRect = musicBtn.getBoundingClientRect();
       note.style.left = `${btnRect.left + 15 + Math.random() * 20}px`;
-      note.style.top = `${btnRect.top + window.scrollY - 10}px`;
+      note.style.top = `${btnRect.top - 10}px`;
       note.style.position = 'absolute';
-      document.body.appendChild(note);
+      noteLayer.appendChild(note);
       setTimeout(() => note.remove(), 2000);
     }, 800);
   }
@@ -337,6 +342,8 @@ document.body.classList.add('scroll-locked');
     if (hero) hero.classList.add("is-open");
     document.body.classList.remove('scroll-locked');
     spawnRingParticles();
+    // once the doors and rings have finished, remove them so they can't widen the page
+    setTimeout(() => { frame.style.display = "none"; }, 4500);
 
     // Trigger the music to play automatically on opening
     const musicBtn = document.querySelector('.music-toggle');
