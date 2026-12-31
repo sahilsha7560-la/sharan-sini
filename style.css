@@ -1725,3 +1725,17 @@ body.scroll-locked {
   .hero .date-num { font-size: 1rem; letter-spacing: 2px; }
   .music-toggle { width: 42px; height: 42px; right: 12px; bottom: 16px; }
 }
+
+/* ─── HERO TEXT GLOW: a soft light behind the wording ─── */
+.hero .hero-content::before {
+  content: ''; position: absolute; z-index: -1; pointer-events: none;
+  inset: 8% -4% 4%;
+  background: radial-gradient(closest-side,
+    rgba(255, 240, 205, 0.30) 0%, rgba(214, 226, 226, 0.19) 38%, rgba(150, 200, 215, 0.07) 72%, transparent 100%);
+}
+/* thin dark edge keeps the letters crisp, the wide cream halo gives the light */
+.hero .hero-names, .hero .hero-subtitle, .hero .shloka, .hero .date-num, .hero .hero-day {
+  text-shadow: 0 1px 3px rgba(6,24,34,0.75), 0 0 22px rgba(255,240,205,0.45);
+}
+.hero .shloka, .hero .date-num, .hero .ampersand { color: #F0CF63 !important; }
+.hero .hero-subtitle, .hero .hero-day { color: var(--white); }
